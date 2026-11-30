@@ -1,5 +1,17 @@
 [
   {
+    "id": 11,
+    "nome": "Mini Processador Sem Fio",
+    "link": "https://s.shopee.com.br/1CAQ7JL6h",
+    "imagem": "https://raw.githubusercontent.com/caiomeioambientee-debug/bele-tech-midia/main/posts/p11-56/card-1.jpg",
+    "preco": "R$ 22,99",
+    "preco_min": 22.99,
+    "desconto": "até 52% de desconto",
+    "consultado_em": "30/11/2026",
+    "post": "https://www.instagram.com/p/DgXUoDDlpqD/",
+    "publicado_em": "2026-11-30 08:42"
+  },
+  {
     "id": 10,
     "nome": "Kit Potes Herméticos de Vidro",
     "link": "https://s.shopee.com.br/9pg68BVBhD",
