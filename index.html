@@ -265,7 +265,7 @@
         Achadinhos da Shopee · um por dia
       </span>
       <h1>Os <span class="v">achados</span> que <span class="a">valem</span> o seu <span class="s">clique</span>.</h1>
-      <p>Viu um produto no post? Procure pelo <b>nº</b> que aparece na legenda e toque em <b>Ver na Shopee</b>.</p>
+      <p>Viu um produto no post? Procure pelo <b>nº</b> que aparece na legenda e toque em <b>Ver na Shopee</b> ou <b>Ver no Mercado Livre</b>.</p>
       <div class="numeros" aria-label="Resumo da vitrine">
         <div class="numero" style="--cor: var(--verde-neon)"><small class="mono">Produtos</small><b id="n-produtos">—</b></div>
         <div class="numero" style="--cor: var(--amarelo)"><small class="mono">Maior desconto</small><b id="n-desconto">—</b></div>
@@ -336,6 +336,8 @@
   const NS = 'http://www.w3.org/2000/svg';
   const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  // Shopee e Mercado Livre na mesma vitrine: o botão diz a loja pelo endereço do link de afiliado.
+  const lojaDoLink = (u) => /^https:\/\/(meli\.la|([\w-]+\.)*mercadoli(vre|bre)\.com)/i.test(String(u || '')) ? 'Ver no Mercado Livre' : 'Ver na Shopee';
   const linkSeguro = (u) => /^https:\/\//.test(String(u || '')) ? u : '#';
   const pct = (p) => { const m = String(p.desconto || '').match(/(\d+)\s*%/); return m ? Number(m[1]) : 0; };
   const dois = (n) => String(n).padStart(2, '0');
@@ -380,7 +382,7 @@
 
     const acoes = el('div', 'acoes');
     const comprar = el('a', 'btn comprar');
-    comprar.append(document.createTextNode('Ver na Shopee'), icone(ICONE_SETA, 'seta'));
+    comprar.append(document.createTextNode(lojaDoLink(p.link)), icone(ICONE_SETA, 'seta'));
     comprar.href = linkSeguro(p.link); comprar.target = '_blank'; comprar.rel = 'noopener sponsored';
     const copiar = el('button', 'btn copiar'); copiar.type = 'button'; copiar.title = 'Copiar link';
     copiar.setAttribute('aria-label', 'Copiar link do produto nº ' + p.id);
