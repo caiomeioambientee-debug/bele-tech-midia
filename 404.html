@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>bele.tech26 · abrindo o produto</title>
+<title>Achadinhos da Net · abrindo o produto</title>
 <!-- Link personalizado de cada post: beletech26.com.br/p2 → link de afiliado do produto nº 2 (com o sub_id).
      O GitHub Pages abre esta página para qualquer endereço que não existe; ela lê o nº e procura no produtos.json,
      que o fluxo "Publicar carrossel" atualiza a cada post. Sem o nº na lista, volta para a vitrine. -->
@@ -20,8 +20,8 @@
 </head>
 <body>
 <div class="caixa">
-  <div><b>bele.tech26</b></div>
-  <p id="msg">Abrindo o produto na Shopee…</p>
+  <div><b>Achadinhos da Net</b></div>
+  <p id="msg">Abrindo o produto…</p>
   <a id="ir" href="./">Ver todos os achadinhos</a>
 </div>
 <script>
@@ -39,10 +39,12 @@
     .then(function (r) { return r.json(); })
     .then(function (lista) {
       var p = (lista || []).filter(function (x) { return Number(x.id) === id; })[0];
-      if (p && /^https:\/\/s\.shopee\.com\.br\//.test(p.link)) {
-        document.getElementById('msg').textContent = 'Abrindo ' + (p.nome || 'o produto nº ' + id) + ' na Shopee…';
+      var ml = p && /^https:\/\/(meli\.la|([\w-]+\.)*mercadoli(vre|bre)\.com)\//i.test(p.link);
+      var loja = ml ? 'no Mercado Livre' : 'na Shopee';
+      if (p && (ml || /^https:\/\/s\.shopee\.com\.br\//.test(p.link))) {
+        document.getElementById('msg').textContent = 'Abrindo ' + (p.nome || 'o produto nº ' + id) + ' ' + loja + '…';
         document.getElementById('ir').href = p.link;
-        document.getElementById('ir').textContent = 'Abrir na Shopee';
+        document.getElementById('ir').textContent = 'Abrir ' + loja;
         location.replace(p.link);
       } else {
         location.replace(vitrine + '#p' + id);
